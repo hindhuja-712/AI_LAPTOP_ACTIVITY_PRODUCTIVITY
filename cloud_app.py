@@ -167,17 +167,22 @@ def format_duration(seconds):
 
 
 total_tracked = total_active + total_idle
-
+# Productivity Score
+if total_tracked > 0:
+    productivity_score = (total_active / total_tracked) * 100
+else:
+    productivity_score = 0
 
 # Main statistics
 st.subheader(f"Daily Overview — {selected_date:%d %B %Y}")
 
-col1, col2, col3, col4 = st.columns(4)
+col1, col2, col3, col4, col5 = st.columns(5)
 
 col1.metric("Active Time", format_duration(total_active))
 col2.metric("Idle Time", format_duration(total_idle))
 col3.metric("Sleep Time", format_duration(total_sleep))
 col4.metric("Total Tracked", format_duration(total_tracked))
+col5.metric("Productivity Score", f"{productivity_score:.1f}/100")
 
 
 # Application usage
