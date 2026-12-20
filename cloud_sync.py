@@ -2,13 +2,29 @@
 import sqlite3
 import os
 import hashlib
+import pathlib
+
+BASE_DIR = pathlib.Path(__file__).resolve().parent
+DB_PATH = BASE_DIR / "productivity.db"
+ENV_PATH = BASE_DIR / ".env"
 
 from dotenv import load_dotenv
 from supabase import create_client
 from power_tracker import get_power_history
 
-load_dotenv()
+load_dotenv(ENV_PATH)
+LOG_PATH = BASE_DIR / "cloud_sync.log"
 
+import logging
+
+logging.basicConfig(
+    filename=str(LOG_PATH),
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
+    encoding="utf-8",
+    force=True
+)
 SUPABASE_URL = os.getenv("SUPABASE_URL")
 SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 
@@ -102,7 +118,7 @@ def sync_power_events():
 
 
 def sync_all():
-    connection = sqlite3.connect("productivity.db")
+    connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
 
     try:
@@ -119,4 +135,11 @@ def sync_all():
 
 
 if __name__ == "__main__":
-    sync_all()
+    try:
+        logging.info("===== CLOUD SYNC STARTED =====")
+        sync_all()
+        logging.info("===== CLOUD SYNC COMPLETED SUCCESSFULLY =====")
+
+    except Exception:
+        logging.exception("===== CLOUD SYNC FAILED =====")
+        raise

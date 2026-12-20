@@ -1,8 +1,27 @@
+
+# Environment and secrets
 .env
+.env.*
+
+# Database files
 *.db
+*.sqlite
+*.sqlite3
+
+# Logs and generated reports
+*.log
 tracker_log.txt
 daily_report.txt
+
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Virtual environments
 .venv/
 venv/
+
+# IDE and OS files
+.vscode/
+.DS_Store
+Thumbs.db

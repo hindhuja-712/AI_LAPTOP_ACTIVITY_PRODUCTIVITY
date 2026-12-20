@@ -1,4 +1,7 @@
+
 streamlit
 supabase
 pandas
 python-dotenv
+psutil
+pywin32

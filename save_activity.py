@@ -6,6 +6,10 @@ import psutil
 import sqlite3
 import time
 import datetime
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(BASE_DIR, "productivity.db")
 
 IDLE_LIMIT = 60
 CHECK_INTERVAL = 1
@@ -31,7 +35,7 @@ last_report = time.monotonic()
 def save_data():
     global idle_seconds
 
-    connection = sqlite3.connect("productivity.db")
+    connection = sqlite3.connect(DB_PATH)
     cursor = connection.cursor()
 
     recorded_at = str(datetime.datetime.now())
